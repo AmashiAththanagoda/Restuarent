@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seya - Contemporary Sri Lankan Cuisine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F8F6F1',
+                        charcoal: '#2C2E33',
+                        cinnamon: '#8B6F47',
+                        sage: '#A3B18A',
+                        'deep-brown': '#5A4A3A',
+                        'soft-white': '#FEFDFB',
+                        'accent-copper': '#B87333',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Jost', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ivory: #F8F6F1;
+            --charcoal: #2C2E33;
+            --cinnamon: #8B6F47;
+            --sage: #A3B18A;
+            --deep-brown: #5A4A3A;
+            --soft-white: #FEFDFB;
+            --accent-copper: #B87333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(139, 111, 71, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--charcoal);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a.active {
+            color: var(--cinnamon);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--cinnamon);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--cinnamon);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 70px;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease forwards 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--charcoal);
+        }
+
+        .cta-button-dark {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--charcoal);
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .cta-button-dark:hover {
+            background: var(--cinnamon);
+            border-color: var(--cinnamon);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 70px;
+            padding: 8rem 5% 4rem;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--soft-white), var(--ivory));
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            font-weight: 300;
+            color: var(--deep-brown);
+            opacity: 0.8;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        /* Introduction Section (Home Page) */
+        .intro-section {
+            background: white;
+            padding: 8rem 5%;
+        }
+
+        .intro-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--deep-brown);
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item:hover .feature-icon {
+            color: var(--cinnamon);
+        }
+
+        .feature-item:hover .feature-title {
+            color: var(--cinnamon);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .feature-description {
+            color: var(--deep-brown);
+            line-height: 1.8;
+        }
+
+        /* Signature Preview (Home Page) */
+        .signature-preview {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .dish-card {
+            background: white;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(44, 46, 51, 0.15);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dish-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .dish-info {
+            padding: 2rem;
+        }
+
+        .dish-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .dish-info p {
+            color: var(--deep-brown);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .dish-link {
+            color: var(--cinnamon);
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dish-link:hover {
+            color: var(--charcoal);
+        }
+
+        /* Experience Section (Home Page) */
+        .experience-section {
+            background: var(--soft-white);
+            padding: 8rem 5%;
+        }
+
+        .experience-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .experience-description {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--deep-brown);
+            margin-bottom: 2rem;
+        }
+
+        .experience-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .menu-category {
+            margin-bottom: 6rem;
+        }
+
+        .category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            color: var(--cinnamon);
+            border-bottom: 1px solid rgba(139, 111, 71, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 2rem;
+            border: 1px solid rgba(139, 111, 71, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(44, 46, 51, 0.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            color: var(--cinnamon);
+            font-weight: 400;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: var(--deep-brown);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .spice-level {
+            font-size: 0.85rem;
+            color: var(--sage);
+            font-style: italic;
+        }
+
+        .spice-selector {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .spice-option {
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(139, 111, 71, 0.3);
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .spice-option:hover,
+        .spice-option.selected {
+            background: var(--sage);
+            color: white;
+            border-color: var(--sage);
+        }
+
+        .add-to-cart {
+            margin-top: 1rem;
+            padding: 0.6rem 1.5rem;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            background: var(--cinnamon);
+        }
+
+        /* Team Section Styling */
+        .team-section {
+            padding: 60px 20px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .team-intro {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Team Member Card */
+        .team-member {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Image Styling */
+        .team-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Overlay Styling */
+        .team-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.62);
+            color: #fff;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .team-member:hover .team-overlay {
+            transform: translateY(0);
+        }
+
+        .team-name {
+            margin-bottom: 5px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .team-position {
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .team-description {
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -450px;
+            top: 0;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(139, 111, 71, 0.2);
+        }
+
+        .cart-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(139, 111, 71, 0.1);
+        }
+
+        .cart-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            background: var(--ivory);
+            border: 1px solid var(--cinnamon);
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--cinnamon);
+            color: white;
+        }
+
+        .cart-total {
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--charcoal);
+            margin-top: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            margin-top: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: var(--cinnamon);
+        }
+
+        .cart-icon {
+            position: fixed;
+            right: 3rem;
+            bottom: 3rem;
+            width: 60px;
+            height: 60px;
+            background: var(--charcoal);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-icon:hover {
+            background: var(--cinnamon);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-copper);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--deep-brown);
+        }
+
+        .empty-cart-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Reservations */
+        .reservations-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            background: white;
+            padding: 3rem;
+            border: 1px solid rgba(139, 111, 71, 0.1);
+        }
+
+        .reservation-info {
+            padding: 2rem;
+        }
+
+        .info-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .hours-list {
+            margin-bottom: 3rem;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(139, 111, 71, 0.1);
+        }
+
+        .day {
+            font-weight: 400;
+        }
+
+        .time {
+            color: var(--deep-brown);
+        }
+
+        .reservation-note {
+            background: var(--ivory);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reservation-note h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .reservation-note ul {
+            padding-left: 1.2rem;
+        }
+
+        .reservation-note li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--deep-brown);
+        }
+
+        .contact-quick {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .contact-quick a {
+            color: var(--cinnamon);
+            text-decoration: none;
+        }
+
+        .contact-quick a:hover {
+            text-decoration: underline;
+        }
+
+        .reservation-form-container {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(139, 111, 71, 0.2);
+            background: var(--ivory);
+            font-family: 'Jost', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--cinnamon);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 1px solid rgba(139, 111, 71, 0.2);
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover,
+        .time-slot.selected {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .submit-reservation {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .submit-reservation:hover {
+            background: var(--cinnamon);
+        }
+
+        /* Gallery Section */
+        .gallery-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .intro-content-narrow {
+            padding: 0 2rem;
+        }
+
+        .intro-text-center {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--deep-brown);
+        }
+
+        .gallery-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44, 46, 51, 0.9), transparent);
+            padding: 2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .experience-quote-section {
+            background: var(--soft-white);
+            padding: 6rem 5%;
+        }
+
+        .quote-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .large-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--cinnamon);
+        }
+
+        /* Story Section */
+        .story-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .story-content {
+            background: white;
+            padding: 4rem;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--deep-brown);
+            margin-bottom: 3rem;
+            text-align: justify;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            margin: 3rem 0;
+            filter: grayscale(100%);
+        }
+
+        .story-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            text-align: center;
+            margin: 4rem 0;
+            color: var(--cinnamon);
+            line-height: 1.6;
+        }
+
+        .story-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .column-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .story-column p {
+            line-height: 1.8;
+            color: var(--deep-brown);
+        }
+
+        .values-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(139, 111, 71, 0.2);
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: var(--deep-brown);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            padding: 2rem 0;
+        }
+
+        .info-item {
+            margin-bottom: 3rem;
+        }
+
+        .info-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .info-text {
+            color: var(--deep-brown);
+            line-height: 1.8;
+        }
+
+        .info-text a {
+            color: var(--cinnamon);
+            text-decoration: none;
+        }
+
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--cinnamon);
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+        }
+
+        .social-name {
+            font-size: 1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border: 1px solid rgba(139, 111, 71, 0.1);
+        }
+
+        .form-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .map-section {
+            margin-top: 4rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+
+        .directions-section {
+            background: var(--soft-white);
+            padding: 6rem 5%;
+        }
+
+        .directions-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .direction-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .direction-item p {
+            color: var(--deep-brown);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--ivory);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--cinnamon);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        /* Large tablets (1024px and below) */
+        @media (max-width: 1024px) {
+            .experience-content {
+                grid-template-columns: 1fr;
+            }
+
+            .story-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 4.5rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .dishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tablets portrait (768px and below) */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--ivory);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-top: 1px solid rgba(139, 111, 71, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero {
+                height: 85vh;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .cta-title {
+                font-size: 2.2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dishes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .directions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-content {
+                padding: 2rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .intro-text {
+                font-size: 1rem;
+            }
+
+            .experience-image img {
+                height: 350px;
+            }
+
+            .story-image {
+                height: 300px;
+            }
+
+            .large-quote {
+                font-size: 1.5rem;
+            }
+
+            .story-quote {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .intro-section,
+            .experience-section {
+                padding: 5rem 5%;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-icon {
+                right: 1.5rem;
+                bottom: 1.5rem;
+            }
+
+            .reservation-container {
+                padding: 1.5rem;
+            }
+
+            .reservation-info,
+            .reservation-form-container {
+                padding: 1rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+
+        /* Mobile phones (480px and below) */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.85rem;
+                letter-spacing: 1.5px;
+            }
+
+            .hero {
+                height: 80vh;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .cta-title {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+
+            .cta-button,
+            .cta-button-dark {
+                padding: 0.85rem 2rem;
+                font-size: 0.8rem;
+                letter-spacing: 1.5px;
+            }
+
+            .cart-icon {
+                right: 1rem;
+                bottom: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                gap: 2.5rem;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+
+            .dish-card img {
+                height: 220px;
+            }
+
+            .gallery-item {
+                height: 280px;
+            }
+
+            .story-image {
+                height: 220px;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .large-quote {
+                font-size: 1.2rem;
+            }
+
+            .story-quote {
+                font-size: 1.2rem;
+                margin: 2rem 0;
+            }
+
+            section {
+                padding: 3rem 4%;
+            }
+
+            .intro-section,
+            .experience-section {
+                padding: 4rem 4%;
+            }
+
+            .story-section {
+                padding: 3rem 4%;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-image {
+                height: 300px;
+            }
+
+            .reservation-container {
+                padding: 1rem;
+            }
+
+            .hours-item {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            nav {
+                padding: 1.2rem 4%;
+            }
+
+            .footer-links {
+                gap: 0.8rem;
+            }
+
+            .info-item {
+                margin-bottom: 2rem;
+            }
+
+            .menu-item {
+                padding: 1.5rem;
+            }
+
+            .item-header {
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+
+            .spice-selector {
+                gap: 0.4rem;
+            }
+
+            .spice-option {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Very small phones (360px and below) */
+        @media (max-width: 360px) {
+            .hero-title {
+                font-size: 1.9rem;
+                letter-spacing: 3px;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+
+            .time-slot {
+                padding: 0.7rem 0.4rem;
+                font-size: 0.8rem;
+            }
+
+            .cta-button,
+            .cta-button-dark {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a class="logo" onclick="showPage('home')">SEYA</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+                <li><a onclick="showPage('menu')" class="nav-link" data-page="menu">Menu</a></li>
+                <li><a onclick="showPage('reservations')" class="nav-link" data-page="reservations">Reservations</a></li>
+                <li><a onclick="showPage('gallery')" class="nav-link" data-page="gallery">Atmosphere</a></li>
+                <li><a onclick="showPage('story')" class="nav-link" data-page="story">Our Story</a></li>
+                <li><a onclick="showPage('contact')" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">Shopping Bag</h2>
+            <button class="close-cart" onclick="toggleCart()">x</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛍️</div>
+                <p>Your shopping bag is empty!</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <div class="total-row">
+                <span>Total</span>
+                <span id="totalAmount">Rs. 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="home.jpg" alt="Sri Lankan Curry" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">SEYA</h1>
+                <p class="hero-subtitle">CONTEMPORARY SRI LANKAN CUISINE</p>
+                <a class="cta-button" onclick="showPage('reservations')">SECURE A TABLE</a>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <div class="intro-content">
+                <h2 class="section-title">Where Heritage Meets Innovation</h2>
+                <p class="intro-text">
+                    Nestled in the heart of Colombo, Seya offers a refined journey through Sri Lanka's rich culinary traditions. Our contemporary approach honors centuries old recipes while presenting them through a modern, minimalist lens that celebrates the purity of each ingredient.
+                </p>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <h3 class="feature-title">Organic Ingredients</h3>
+                        <p class="feature-description">Sourced directly from sustainable farms across the island</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <h3 class="feature-title">Master Craftsmen</h3>
+                        <p class="feature-description">Led by chefs trained in traditional Sri Lankan techniques</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <h3 class="feature-title">Refined Experience</h3>
+                        <p class="feature-description">Contemporary elegance in every detail</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Dishes Preview -->
+        <section class="signature-preview">
+            <h2 class="section-title">Signature Selections</h2>
+            <div class="dishes-grid">
+                <div class="dish-card" onclick="showPage('menu')">
+                    <img src="1.jpg" alt="Curry">
+                    <div class="dish-info">
+                        <h3>Jaffna Crab Curry</h3>
+                        <p>Rich tomato and roasted spice gravy with fresh coconut milk</p>
+                        <a class="dish-link">Explore Menu →</a>
+                    </div>
+                </div>
+                <div class="dish-card" onclick="showPage('menu')">
+                    <img src="2.jpg" alt="Spices">
+                    <div class="dish-info">
+                        <h3>Ambul Thiyal</h3>
+                        <p>Tuna with goraka fruit and aromatic Southern spices</p>
+                        <a class="dish-link">Explore Menu →</a>
+                    </div>
+                </div>
+                <div class="dish-card" onclick="showPage('menu')">
+                    <img src="3.jpg" alt="Hopper">
+                    <div class="dish-info">
+                        <h3>The Hopper Bar</h3>
+                        <p>Traditional egg hoppers and string hoppers with accompaniments</p>
+                        <a class="dish-link">Explore Menu →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience-section">
+            <div class="experience-content">
+                <div class="experience-text">
+                    <h2 class="section-title" style="text-align: left;">An Unforgettable Experience</h2>
+                    <p class="experience-description">
+                        From the moment you step through our doors, you're transported to a space where every element has been carefully considered. Natural light filters through our minimalist interiors, highlighting the organic textures and subtle earth tones that define our aesthetic.
+                    </p>
+                    <p class="experience-description">
+                        Our dining experience is designed to be both intimate and elevated - a place where conversations flow as smoothly as our carefully curated wine pairings, and where each course tells a story of the island's diverse culinary landscape.
+                    </p>
+                    <a class="cta-button-dark" onclick="showPage('gallery')">View Atmosphere</a>
+                </div>
+                <div class="experience-image">
+                    <img src="4.jpg" alt="Restaurant Interior">
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2 class="cta-title">Reserve Your Table Today</h2>
+            <p class="cta-subtitle">Experience the finest in contemporary Sri Lankan cuisine</p>
+            <a class="cta-button-dark" onclick="showPage('reservations')">Make a Reservation</a>
+        </section>
+    </div>
+
+    <!-- MENU PAGE -->
+    <div id="menu-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="menu.jpg" alt="Sri Lankan Menu" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">Our Menu</h1>
+                <p class="hero-subtitle">A curated selection of authentic Sri Lankan flavors</p>
+            </div>
+        </section>
+
+       <!-- Menu Section -->
+        <section class="menu-section">
+
+            <!-- Small Plates -->
+            <div class="menu-category">
+                <h3 class="category-title">Small Plates</h3>
+                <div class="menu-grid">
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Wade</span>
+                            <span class="item-price">Rs. 450</span>
+                        </div>
+                        <p class="item-description">Crispy lentil fritters infused with curry leaves and black pepper,5 Wades served with coconut sambol</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wade', 450, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Isso Wade</span>
+                            <span class="item-price">Rs. 680</span>
+                        </div>
+                        <p class="item-description">Succulent prawn fritters with turmeric and green chili,5 Wades served with mango chutney</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Isso Wade', 680, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Cutlets</span>
+                            <span class="item-price">Rs. 580</span>
+                        </div>
+                        <p class="item-description">Golden-fried potato and tuna croquettes with aromatic spices.5 Cutlets served.</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Cutlets', 580, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Pol Sambol</span>
+                            <span class="item-price">Rs. 150</span>
+                        </div>
+                        <p class="item-description">Fresh grated coconut mixed with chili, lime, and red onion</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Pol Sambol', 150, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Gotukola Sambol</span>
+                            <span class="item-price">Rs. 220</span>
+                        </div>
+                        <p class="item-description">Fresh pennywort leaves tossed with coconut, lime, and shallots</p>
+                        <p class="spice-level">Spice Level: Mild</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">Mild</button>
+                            <button class="spice-option">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Gotukola Sambol', 220, this)">Add to Cart</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Signature Curries -->
+            <div class="menu-category">
+                <h3 class="category-title">Signature Curries</h3>
+                <div class="menu-grid">
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Kukul Mas Curry</span>
+                            <span class="item-price">Rs. 1,450</span>
+                        </div>
+                        <p class="item-description">Slow-cooked chicken in roasted spices, coconut milk, and pandan leaves</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Kukul Mas Curry', 1450, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Ambul Thiyal</span>
+                            <span class="item-price">Rs. 1,680</span>
+                        </div>
+                        <p class="item-description">Tuna simmered in goraka tamarind with black pepper and curry leaves</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Ambul Thiyal', 1680, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Mutton Curry</span>
+                            <span class="item-price">Rs. 1,880</span>
+                        </div>
+                        <p class="item-description">Tender mutton slow-braised with cinnamon, cardamom, and cloves</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Mutton Curry', 1880, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Cashew Curry</span>
+                            <span class="item-price">Rs. 1,280</span>
+                        </div>
+                        <p class="item-description">Roasted cashews simmered in creamy coconut gravy</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Cashew Curry', 1280, this)">Add to Cart</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- The Hopper Bar -->
+            <div class="menu-category">
+                <h3 class="category-title">The Hopper Bar</h3>
+                <div class="menu-grid">
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Egg Hopper</span>
+                            <span class="item-price">Rs. 180</span>
+                        </div>
+                        <p class="item-description">Crispy hopper with a perfectly cooked egg</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Egg Hopper', 180, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Milk Hopper</span>
+                            <span class="item-price">Rs. 220</span>
+                        </div>
+                        <p class="item-description">Soft and slightly sweet hopper made with thick coconut milk</p>
+                        <p class="spice-level">Spice Level: N/A</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">N/A</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Milk Hopper', 220, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Pittu</span>
+                            <span class="item-price">Rs. 380</span>
+                        </div>
+                        <p class="item-description">Steamed rice flour and coconut cylinders served with coconut milk</p>
+                        <p class="spice-level">Spice Level: Medium</p>
+                        <div class="spice-selector">
+                            <button class="spice-option">Mild</button>
+                            <button class="spice-option selected">Medium</button>
+                            <button class="spice-option">Hot</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Pittu', 380, this)">Add to Cart</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Beverages & Desserts -->
+            <div class="menu-category">
+                <h3 class="category-title">Beverages & Desserts</h3>
+                <div class="menu-grid">
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Ceylon Tea</span>
+                            <span class="item-price">Rs. 180</span>
+                        </div>
+                        <p class="item-description">Premium single-estate Ceylon black tea</p>
+                        <p class="spice-level">Spice Level: N/A</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">N/A</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Ceylon Tea', 180, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">King Coconut Water</span>
+                            <span class="item-price">Rs. 220</span>
+                        </div>
+                        <p class="item-description">Fresh, naturally sweet king coconut water served chilled</p>
+                        <p class="spice-level">Spice Level: N/A</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">N/A</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('King Coconut Water', 220, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Wattalappam</span>
+                            <span class="item-price">Rs. 220</span>
+                        </div>
+                        <p class="item-description">Steamed coconut custard with jaggery and cardamom</p>
+                        <p class="spice-level">Spice Level: N/A</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">N/A</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Wattalappam', 220, this)">Add to Cart</button>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <span class="item-name">Curd & Treacle</span>
+                            <span class="item-price">Rs. 280</span>
+                        </div>
+                        <p class="item-description">Creamy buffalo curd served with kithul palm treacle</p>
+                        <p class="spice-level">Spice Level: N/A</p>
+                        <div class="spice-selector">
+                            <button class="spice-option selected">N/A</button>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Curd & Treacle', 280, this)">Add to Cart</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+
+    <!-- RESERVATIONS PAGE -->
+    <div id="reservations-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="reservation.jpg" alt="Restaurant Reservation" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">Reserve Your Table</h1>
+                <p class="hero-subtitle">Join us for an unforgettable dining experience</p>
+            </div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section class="reservations-section">
+            <div class="reservation-container">
+                <div class="reservation-info">
+                    <h3 class="info-title">Dining Hours</h3>
+                    <div class="hours-list">
+                        <div class="hours-item">
+                            <span class="day">Tuesday - Thursday</span>
+                            <span class="time">12:00 PM - 10:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Friday - Saturday</span>
+                            <span class="time">12:00 PM - 10:30 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Sunday</span>
+                            <span class="time">12:00 PM - 12:00 AM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Monday</span>
+                            <span class="time">Closed</span>
+                        </div>
+                    </div>
+
+                    <div class="reservation-note">
+                        <h4>Please Note!</h4>
+                        <ul>
+                            <li>Reservations are recommended, especially for dinner service</li>
+                            <li>For parties of 10 or more, please call us directly</li>
+                            <li>We hold reservations for 15 minutes past the booking time</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-quick">
+                        <p><strong>Questions?</strong></p>
+                        <p>Call us at: <a href="tel:+94112345678">+94 11 234 5678</a></p>
+                        <p>Email: <a href="mailto:reservations@seya.lk">reservations@seya.lk</a></p>
+                    </div>
+                </div>
+
+                <div class="reservation-form-container">
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" required>
+                                <option value="">Select</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7-10">7-10 Guests</option>
+                                <option value="10+">10+ Guests (Please call)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Time Slot</label>
+                            <div class="time-slots">
+                                <div class="time-slot" onclick="selectTimeSlot(this)">12:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">12:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">1:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">1:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">6:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">6:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">7:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">7:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">8:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">8:30 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">9:00 PM</div>
+                                <div class="time-slot" onclick="selectTimeSlot(this)">9:30 PM</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="requests">Special Requests</label>
+                            <textarea id="requests" rows="4" placeholder="Dietary requirements, special occasions, seating preferences..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-reservation">Confirm Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="gallery-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="gallery.jpg" alt="Restaurant Atmosphere" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">Atmosphere</h1>
+                <p class="hero-subtitle">Where elegance meets authenticity</p>
+            </div>
+        </section>
+
+        <!-- Gallery Introduction -->
+        <section class="gallery-intro">
+            <div class="intro-content-narrow">
+                <p class="intro-text-center">
+                    Step into a space where every element has been thoughtfully curated to create an atmosphere of understated luxury. From our minimalist interiors bathed in natural light to the artisanal presentation of each dish, Seya offers an experience that engages all the senses.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="1a.jpg" alt="Restaurant Interior">
+                    <div class="gallery-overlay">
+                        <h3>Refined Interiors</h3>
+                        <p>Minimalist design with warm, natural materials</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="2a.jpg" alt="Food Plating">
+                    <div class="gallery-overlay">
+                        <h3>Artisan Presentation</h3>
+                        <p>Each dish is a work of culinary art</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="3a.jpg" alt="Dining Experience">
+                    <div class="gallery-overlay">
+                        <h3>Intimate Dining</h3>
+                        <p>Perfect for memorable occasions</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="4a.jpg" alt="Spices">
+                    <div class="gallery-overlay">
+                        <h3>Authentic Spices</h3>
+                        <p>Fresh ingredients from local farms</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="5a.jpg" alt="Curry Dish">
+                    <div class="gallery-overlay">
+                        <h3>Traditional Flavors</h3>
+                        <p>Honoring Sri Lankan heritage</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="6a.jpg" alt="Table Setting">
+                    <div class="gallery-overlay">
+                        <h3>Elegant Settings</h3>
+                        <p>Attention to every detail</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="7a.jpg" alt="Signature Curry">
+                    <div class="gallery-overlay">
+                        <h3>Signature Dishes</h3>
+                        <p>Crafted with passion and expertise</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="8a.jpg" alt="Bar Area">
+                    <div class="gallery-overlay">
+                        <h3>Beverage Selection</h3>
+                        <p>Curated wines and cocktails</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="9a.jpg" alt="Evening Ambiance">
+                    <div class="gallery-overlay">
+                        <h3>Evening Ambiance</h3>
+                        <p>Sophisticated lighting for intimate dinners</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Quote -->
+        <section class="experience-quote-section">
+            <div class="quote-container">
+                <p class="large-quote">
+                    "A dining experience that transcends the ordinary, where every moment is carefully orchestrated to celebrate the richness of Sri Lankan culture."
+                </p>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2 class="cta-title">Experience It Yourself</h2>
+            <p class="cta-subtitle">Reserve your table and discover the Sēya difference</p>
+            <a class="cta-button-dark" onclick="showPage('reservations')">Make a Reservation</a>
+        </section>
+    </div>
+
+    <!-- STORY PAGE -->
+    <div id="story-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="story.jpg" alt="Our Story" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">Our Story</h1>
+                <p class="hero-subtitle">A journey of heritage, passion, and culinary excellence</p>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-content">
+                <p class="story-text">
+                    Seya was born from a deep reverence for Sri Lanka's culinary heritage and a vision to present it through a contemporary lens. Our journey began in the spice gardens of Kandy, where generations of knowledge about Ceylon cinnamon, black pepper, and cardamom have been carefully preserved. We sought to honor these traditions while creating an experience that speaks to the modern palate.
+                </p>
+
+                <img src="s1.jpg" alt="Sri Lankan Spices" class="story-image">
+
+                <p class="story-quote">
+                    "Every dish tells a story of the island from the mist-covered highlands to the sun-drenched southern shores."
+                </p>
+                
+                <p class="story-text">
+                    Our chef's approach is rooted in authenticity but unbound by convention. We source directly from small-scale farmers and fishermen who share our commitment to quality and sustainability. Each curry blend is ground fresh daily. Every coconut is hand-selected for its sweetness. The goraka fruit that gives our Ambul Thiyal its distinctive tang arrives from the same family grove that has supplied it for three generations.
+                </p>
+
+                <div class="story-columns">
+                    <div class="story-column">
+                        <h3 class="column-title">Our Philosophy</h3>
+                        <p>We believe that exceptional cuisine begins with exceptional ingredients. Our relationships with local producers ensure that every element on your plate has been chosen with care and respect for both tradition and the environment.</p>
+                    </div>
+                    <div class="story-column">
+                        <h3 class="column-title">Our Commitment</h3>
+                        <p>Sustainability is not a trend for us - it's a responsibility. We work exclusively with suppliers who practice ethical farming and fishing, ensuring that our culinary legacy can be enjoyed for generations to come.</p>
+                    </div>
+                </div>
+                
+                <p class="story-text">
+                    The restaurant's design reflects our philosophy of organic luxury - a space where traditional craftsmanship meets contemporary minimalism. Hand-carved wooden accents from reclaimed temple pillars coexist with clean lines and natural light. We wanted to create an environment that feels both grounded in heritage and unmistakably modern, where the focus remains on the purity of ingredients and the integrity of preparation.
+                </p>
+
+                <img src="s2.jpg" alt="Restaurant Interior" class="story-image">
+
+                <p class="story-text">
+                    Seya is more than a restaurant - it is a tribute to the artisans, farmers, and fishermen who have preserved Sri Lanka's gastronomic traditions. It is an invitation to experience the island's soul through its most essential expression: food prepared with care, served with intention, and shared with gratitude.
+                </p>
+
+                <div class="values-section">
+                    <h3 class="section-subtitle">Our Values</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">🌱</div>
+                            <h4>Sustainability</h4>
+                            <p>Supporting local farmers and ethical practices</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🔥</div>
+                            <h4>Authenticity</h4>
+                            <p>Preserving traditional recipes and techniques</p>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🤝</div>
+                            <h4>Community</h4>
+                            <p>Building lasting relationships with our suppliers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+         <section class="team-section">
+            <h2 class="section-title">Meet Our Team</h2>
+
+            <div class="team-intro">
+                <p style="margin-bottom: 2rem;">
+                    Behind every exceptional meal is a team of passionate individuals dedicated to their craft. Our kitchen is led by chefs who have spent decades mastering the art of Sri Lankan cuisine, while our service team ensures every guest feels welcomed and valued.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-image-container">
+                        <img src="chef.jpg" alt="Head Chef" class="team-image">
+                        <div class="team-overlay">
+                            <h3 class="team-name">Chef Amara Fernando</h3>
+                            <p class="team-position">Head Chef</p>
+                            <p class="team-description">With over 25 years of experience in Sri Lankan cuisine, Chef Amara brings traditional recipes to life with modern techniques and unwavering commitment to authenticity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-image-container">
+                        <img src="manager.png" alt="Head Manager" class="team-image">
+                        <div class="team-overlay">
+                            <h3 class="team-name">Lakshmi Perera</h3>
+                            <p class="team-position">Head Manager</p>
+                            <p class="team-description">Lakshmi oversees our operations with grace and precision, ensuring every guest's experience is memorable and every detail is perfect.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-image-container">
+                        <img src="staff.jpg" alt="Head of Staff" class="team-image">
+                        <div class="team-overlay">
+                            <h3 class="team-name">Rohan Silva</h3>
+                            <p class="team-position">Head of Staff</p>
+                            <p class="team-description">Rohan leads our dedicated service team, bringing warmth and professionalism to create an atmosphere of genuine hospitality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <img src="contact.png" alt="Contact Us" class="hero-image">
+            <div class="hero-content">
+                <h1 class="hero-title">Visit Us</h1>
+                <p class="hero-subtitle">We'd love to hear from you</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h3 class="info-label">Location</h3>
+                        <p class="info-text">
+                            No. 47, Galle Face Terrace<br>
+                            Colombo 03, Sri Lanka
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <h3 class="info-label">Hours</h3>
+                        <p class="info-text">
+                            Tuesday - Thursday: 12:00 PM - 10:00 PM<br>
+                            Friday - Saturday: 12:00 PM - 10:30 PM<br>
+                            Sunday: 12:00 PM - 9:00 PM<br>
+                            Monday: Closed
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <h3 class="info-label">Contact</h3>
+                        <p class="info-text">
+                            Phone: <a href="tel:+94112345678">+94 11 234 5678</a><br>
+                            Email: <a href="mailto:reservations@seya.lk">reservations@seya.lk</a><br>
+                            General Inquiries: <a href="mailto:info@seya.lk">info@seya.lk</a>
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <h3 class="info-label">Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <span class="social-icon">📷</span>
+                                <span class="social-name">Instagram</span>
+                            </a>
+                            <a href="#" class="social-link">
+                                <span class="social-icon">👥</span>
+                                <span class="social-name">Facebook</span>
+                            </a>
+                            <a href="#" class="social-link">
+                                <span class="social-icon">🐦</span>
+                                <span class="social-name">Twitter</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <h3 class="info-label">Parking</h3>
+                        <p class="info-text">
+                            Complimentary valet parking available for all guests during operating hours.
+                        </p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3 class="info-label">Private Events</h3>
+                        <p class="info-text">
+                            Interested in hosting a private event? Contact our events team at <a href="mailto:events@seya.lk">events@seya.lk</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 class="form-title">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone">Phone (Optional)</label>
+                            <input type="tel" id="contact-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="reservation">Reservation Question</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="events">Private Events</option>
+                                <option value="careers">Careers</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-reservation">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.7978094476655!2d79.8471372!3d6.9176934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259692f0b8bff%3A0x8d03a14db7c1800e!2sGalle%20Face%20Green!5e0!3m2!1sen!2slk!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- Direction Section -->
+        <section class="directions-section">
+            <div class="directions-content">
+                <h2 class="section-title">Getting Here</h2>
+                <div class="directions-grid">
+                    <div class="direction-item">
+                        <h4>By Car</h4>
+                        <p>Located along Galle Face, easily accessible from all parts of Colombo. Valet parking available.</p>
+                    </div>
+                    <div class="direction-item">
+                        <h4>By Public Transport</h4>
+                        <p>Several bus routes stop within walking distance. Fort Railway Station is approximately 1.5km away.</p>
+                    </div>
+                    <div class="direction-item">
+                        <h4>By Taxi/Ride-Share</h4>
+                        <p>Simply provide "Seya Restaurant, Galle Face" to your driver. PickMe and Uber service the area.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">SEYA</div>
+            <p class="footer-text">Contemporary Sri Lankan Cuisine</p>
+            <div class="footer-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('menu')">Menu</a>
+                <a onclick="showPage('reservations')">Reservations</a>
+                <a onclick="showPage('gallery')">Atmosphere</a>
+                <a onclick="showPage('story')">Our Story</a>
+                <a onclick="showPage('contact')">Contact</a>
+            </div>
+            <p class="footer-text" style="margin-top: 2rem; font-size: 0.8rem;">© 2026 Seya Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart state
+        let cart = [];
+
+        // Page Navigation System
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName + '-page').classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-page="${pageName}"]`).classList.add('active');
+            window.scrollTo(0, 0);
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks) navLinks.classList.remove('active');
+        }
+
+        // Cart functionality
+        function addToCart(itemName, price, button) {
+            const menuItem = button.closest('.menu-item');
+            const selectedSpice = menuItem.querySelector('.spice-option.selected');
+            const spiceLevel = selectedSpice ? selectedSpice.textContent.trim() : 'Medium';
+
+            const existingItem = cart.find(item => item.name === itemName && item.spiceLevel === spiceLevel);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name: itemName, price: price, quantity: 1, spiceLevel: spiceLevel });
+            }
+
+            updateCart();
+            
+            button.textContent = 'Added!';
+            button.style.background = 'var(--sage)';
+            setTimeout(() => {
+                button.textContent = 'Add to Cart';
+                button.style.background = 'var(--charcoal)';
+            }, 1000);
+
+            // Open cart on add
+            document.getElementById('cartSidebar').classList.add('active');
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const totalAmount = document.getElementById('totalAmount');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛍️</div>
+                        <p>Your shopping bag is empty</p>
+                    </div>`;
+                cartTotal.style.display = 'none';
+                cartCount.textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            let itemCount = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemCount += item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div style="font-size: 0.85rem; color: var(--sage); margin-top: 0.3rem;">Spice: ${item.spiceLevel}</div>
+                        <div class="cart-item-details">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            <span>Rs. ${itemTotal.toLocaleString()}</span>
+                        </div>
+                    </div>`;
+            });
+
+            cartItems.innerHTML = html;
+            cartTotal.style.display = 'block';
+            totalAmount.textContent = `Rs. ${total.toLocaleString()}`;
+            cartCount.textContent = itemCount;
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) { alert('Your cart is empty!'); return; }
+            let orderSummary = 'Order Summary:\n\n';
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderSummary += `${item.name} (${item.spiceLevel})\nQty: ${item.quantity} × Rs. ${item.price.toLocaleString()} = Rs. ${itemTotal.toLocaleString()}\n\n`;
+            });
+            orderSummary += `Total: Rs. ${total.toLocaleString()}`;
+            alert(orderSummary + '\n\nThank you for your order! Our team will contact you shortly to confirm delivery details.');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Spice level selection
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('spice-option')) {
+                const menuItem = e.target.closest('.menu-item');
+                if (menuItem) {
+                    menuItem.querySelectorAll('.spice-option').forEach(opt => opt.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                }
+            }
+        });
+
+        // Reservation time slot selection
+        let selectedTime = null;
+
+        function selectTimeSlot(element) {
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTime = element.textContent;
+        }
+
+        // Form submissions
+        document.addEventListener('DOMContentLoaded', function() {
+            const reservationForm = document.getElementById('reservationForm');
+            if (reservationForm) {
+                reservationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!selectedTime) { alert('Please select a time slot'); return; }
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const date = document.getElementById('date').value;
+                    const guests = document.getElementById('guests').value;
+                    const requests = document.getElementById('requests').value;
+                    alert(`Reservation Confirmed!\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nDate: ${date}\nTime: ${selectedTime}\nGuests: ${guests}\nSpecial Requests: ${requests || 'None'}\n\nWe look forward to welcoming you to Sēya.`);
+                    this.reset();
+                    document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+                    selectedTime = null;
+                });
+            }
+
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('contact-name').value;
+                    const email = document.getElementById('contact-email').value;
+                    alert(`Thank you for your inquiry, ${name}! We will respond to ${email} within 24 hours.`);
+                    this.reset();
+                });
+            }
+
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
